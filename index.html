@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anveksha 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 10%;
+}
+
+h1 {
+  font-size: 3rem;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ffdde1, 0 0 40px #fff; }
+}
+
+p {
+  width: 80%;
+  margin: 20px auto;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: 1s;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 50px;
+  background: red;
+  border-radius: 50%;
+  animation: rise 6s linear infinite;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: white;
+  top: 50px;
+  left: 50%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-900px); opacity: 0; }
+}
+
+/* Cake */
+.cake {
+  margin: 20px auto;
+  width: 120px;
+}
+.layer {
+  height: 30px;
+  background: #ff4d6d;
+  margin: 3px;
+  border-radius: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Happy Birthday Anveksha 🎂💖</h1>
+
+  <div id="cake" class="cake" style="display:none;">
+    <div class="layer"></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+  </div>
+
+  <p id="msg">Click below 😊</p>
+  <button onclick="startSurprise()">Tap for Surprise ✨</button>
+</div>
+
+<script>
+function startSurprise() {
+  document.getElementById("cake").style.display = "block";
+
+  document.getElementById("msg").style.opacity = 1;
+  document.getElementById("msg").innerText = 
+  "Kabhi kabhi kuch log zindagi me aise aa jaate hain jo bina reason ke hi special ban jaate hain... aur tum unme se ek ho. Tumhari smile aur vibe sab kuch alag hai. Bas hamesha aise hi khush rehna. Happy Birthday Anveksha 💫❤️";
+
+  document.getElementById("music").play();
+
+  // hearts
+  for (let i = 0; i < 15; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  // balloons
+  for (let i = 0; i < 10; i++) {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
